@@ -16,26 +16,28 @@ st.header(f"{selected} Forcasting Data for {place} for next {days} days")
 
 # Sample weather data
 
+try:
+    if place:
+        data = get_data(place,days)
+        if selected == "Temperature":
+            dates = [da["dt_txt"] for da in data]
+            data = [da["main"]["temp"]/10 for da in data]
+            # Plot the data
+            fig = px.line(x=dates, y=data, labels={'x': 'Date', 'y': selected},
+                    title="Weather Forecast")
+            st.plotly_chart(fig)
 
-if place:
-    data = get_data(place,days)
-    if selected == "Temperature":
-        dates = [da["dt_txt"] for da in data]
-        data = [da["main"]["temp"]/10 for da in data]
-        # Plot the data
-        fig = px.line(x=dates, y=data, labels={'x': 'Date', 'y': selected},
-                title="Weather Forecast")
-        st.plotly_chart(fig)
-
-    elif selected =="Sky":
-        data = [da["weather"][0]["main"] for da in data]
-        script = {"Clouds":r"images\cloud.png",
-                "Clear":r"images\clear.png",
-                "Rain":r"images\rain.png",
-                "Snow":r"images\snow.png"
-                }
-        img=  [script[da] for da in data]
-        st.image(img, width=100)
+        elif selected =="Sky":
+            data = [da["weather"][0]["main"] for da in data]
+            script = {"Clouds":r"images\cloud.png",
+                    "Clear":r"images\clear.png",
+                    "Rain":r"images\rain.png",
+                    "Snow":r"images\snow.png"
+                    }
+            img=  [script[da] for da in data]
+            st.image(img, width=100)
+except KeyError:
+    st.error("Invalid Place! Please enter a valid place name.")
 
 
 
